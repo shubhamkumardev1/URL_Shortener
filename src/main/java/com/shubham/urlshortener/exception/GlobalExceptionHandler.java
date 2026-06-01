@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.http.HttpStatus;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -44,6 +45,25 @@ public class GlobalExceptionHandler {
                         new ApiResponse<>(
                                 false,
                                 message,
+                                null
+                        )
+                );
+    }
+
+    @ExceptionHandler(
+            AliasAlreadyExistsException.class
+    )
+    public ResponseEntity<ApiResponse<String>>
+    handleAliasAlreadyExistsException(
+            AliasAlreadyExistsException ex
+    ) {
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(
+                        new ApiResponse<>(
+                                false,
+                                ex.getMessage(),
                                 null
                         )
                 );

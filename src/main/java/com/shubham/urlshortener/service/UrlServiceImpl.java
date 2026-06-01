@@ -1,0 +1,84 @@
+package com.shubham.urlshortener.service;
+
+import com.shubham.urlshortener.dto.request.CreateShortUrlRequest;
+import com.shubham.urlshortener.dto.response.ShortUrlResponse;
+import com.shubham.urlshortener.entity.Url;
+import com.shubham.urlshortener.exception.AliasAlreadyExistsException;
+import com.shubham.urlshortener.repository.UrlRepository;
+import com.shubham.urlshortener.util.ShortCodeGenerator;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+@Service
+@RequiredArgsConstructor
+public class UrlServiceImpl
+        implements UrlService {
+
+    private final UrlRepository urlRepository;
+
+    @Override
+    public ShortUrlResponse createShortUrl(
+            CreateShortUrlRequest request
+    ) {
+
+        String shortCode;
+
+        if (request.customAlias() != null
+                && !request.customAlias().isBlank()) {
+
+            if (urlRepository.existsByCustomAlias(
+                    request.customAlias()
+            )) {
+
+                throw new AliasAlreadyExistsException(
+                        "Alias already exists"
+                );
+            }
+
+            shortCode =
+                    request.customAlias();
+
+        } else {
+
+            do {
+
+                shortCode =
+                        ShortCodeGenerator.generate();
+
+            } while (
+                    urlRepository.existsByShortCode(
+                            shortCode
+                    )
+            );
+        }
+
+        Url url =
+                Url.builder()
+                        .originalUrl(
+                                request.originalUrl()
+                        )
+                        .shortCode(
+                                shortCode
+                        )
+                        .customAlias(
+                                request.customAlias()
+                        )
+                        .createdAt(
+                                LocalDateTime.now()
+                        )
+                        .build();
+
+        Url savedUrl =
+                urlRepository.save(url);
+
+        return new ShortUrlResponse(
+                savedUrl.getId(),
+                savedUrl.getOriginalUrl(),
+                savedUrl.getShortCode(),
+                "http://localhost:8080/s/"
+                        + savedUrl.getShortCode()
+        );
+    }
+}

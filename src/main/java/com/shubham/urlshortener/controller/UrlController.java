@@ -1,0 +1,43 @@
+package com.shubham.urlshortener.controller;
+
+import com.shubham.urlshortener.dto.request.CreateShortUrlRequest;
+import com.shubham.urlshortener.dto.response.ApiResponse;
+import com.shubham.urlshortener.dto.response.ShortUrlResponse;
+import com.shubham.urlshortener.service.UrlService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/urls")
+@RequiredArgsConstructor
+public class UrlController {
+
+    private final UrlService urlService;
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<ShortUrlResponse>>
+    createShortUrl(
+            @Valid
+            @RequestBody
+            CreateShortUrlRequest request
+    ) {
+
+        ShortUrlResponse response =
+                urlService.createShortUrl(
+                        request
+                );
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(
+                        new ApiResponse<>(
+                                true,
+                                "Short URL created successfully",
+                                response
+                        )
+                );
+    }
+}
