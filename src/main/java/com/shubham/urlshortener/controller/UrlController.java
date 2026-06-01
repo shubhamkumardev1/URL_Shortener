@@ -3,6 +3,7 @@ package com.shubham.urlshortener.controller;
 import com.shubham.urlshortener.dto.request.CreateShortUrlRequest;
 import com.shubham.urlshortener.dto.response.ApiResponse;
 import com.shubham.urlshortener.dto.response.ShortUrlResponse;
+import com.shubham.urlshortener.dto.response.UrlStatisticsResponse;
 import com.shubham.urlshortener.service.UrlService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -40,5 +41,26 @@ public class UrlController {
                                 response
                         )
                 );
+    }
+    @GetMapping("/{shortCode}/stats")
+    public ResponseEntity<
+            ApiResponse<UrlStatisticsResponse>>
+    getStatistics(
+            @PathVariable
+            String shortCode
+    ) {
+
+        UrlStatisticsResponse response =
+                urlService.getStatistics(
+                        shortCode
+                );
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(
+                        true,
+                        "URL statistics fetched successfully",
+                        response
+                )
+        );
     }
 }

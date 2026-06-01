@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.shubham.urlshortener.entity.UrlVisit;
 import com.shubham.urlshortener.repository.UrlVisitRepository;
+import com.shubham.urlshortener.dto.response.UrlStatisticsResponse;
 
 import java.time.LocalDateTime;
 
@@ -113,5 +114,32 @@ public class UrlServiceImpl
         );
 
         return url.getOriginalUrl();
+    }
+    @Override
+    public UrlStatisticsResponse getStatistics(
+            String shortCode
+    ) {
+
+        Url url =
+                urlRepository
+                        .findByShortCode(shortCode)
+                        .orElseThrow(
+                                () ->
+                                        new ResourceNotFoundException(
+                                                "Short URL not found"
+                                        )
+                        );
+
+        long totalClicks =
+                urlVisitRepository.countByUrl(
+                        url
+                );
+
+        return new UrlStatisticsResponse(
+                url.getOriginalUrl(),
+                url.getShortCode(),
+                totalClicks,
+                url.getCreatedAt()
+        );
     }
 }
