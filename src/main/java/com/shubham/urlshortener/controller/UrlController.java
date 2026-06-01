@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
+import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("/api/urls")
@@ -19,6 +20,10 @@ public class UrlController {
 
     private final UrlService urlService;
 
+    @Operation(
+            summary = "Create short URL",
+            description = "Creates a new shortened URL with optional custom alias"
+    )
     @PostMapping
     public ResponseEntity<ApiResponse<ShortUrlResponse>>
     createShortUrl(
@@ -42,6 +47,11 @@ public class UrlController {
                         )
                 );
     }
+
+    @Operation(
+            summary = "Get URL statistics",
+            description = "Returns analytics and click count for a short URL"
+    )
     @GetMapping("/{shortCode}/stats")
     public ResponseEntity<
             ApiResponse<UrlStatisticsResponse>>
