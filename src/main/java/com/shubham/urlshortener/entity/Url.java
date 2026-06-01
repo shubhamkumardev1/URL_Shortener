@@ -2,7 +2,7 @@ package com.shubham.urlshortener.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
+import java.util.List;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -30,4 +30,11 @@ public class Url {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    @OneToMany(
+            mappedBy = "url",
+            cascade = CascadeType.ALL
+    )
+    private List<UrlVisit> visits;
+
 }

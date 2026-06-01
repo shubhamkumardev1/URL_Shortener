@@ -9,6 +9,8 @@ import com.shubham.urlshortener.repository.UrlRepository;
 import com.shubham.urlshortener.util.ShortCodeGenerator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.shubham.urlshortener.entity.UrlVisit;
+import com.shubham.urlshortener.repository.UrlVisitRepository;
 
 import java.time.LocalDateTime;
 
@@ -18,6 +20,7 @@ public class UrlServiceImpl
         implements UrlService {
 
     private final UrlRepository urlRepository;
+    private final UrlVisitRepository urlVisitRepository;
 
     @Override
     public ShortUrlResponse createShortUrl(
@@ -96,6 +99,18 @@ public class UrlServiceImpl
                                                 "Short URL not found"
                                         )
                         );
+
+        UrlVisit visit =
+                UrlVisit.builder()
+                        .url(url)
+                        .visitedAt(
+                                LocalDateTime.now()
+                        )
+                        .build();
+
+        urlVisitRepository.save(
+                visit
+        );
 
         return url.getOriginalUrl();
     }
