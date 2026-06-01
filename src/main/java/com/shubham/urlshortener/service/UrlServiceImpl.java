@@ -4,6 +4,7 @@ import com.shubham.urlshortener.dto.request.CreateShortUrlRequest;
 import com.shubham.urlshortener.dto.response.ShortUrlResponse;
 import com.shubham.urlshortener.entity.Url;
 import com.shubham.urlshortener.exception.AliasAlreadyExistsException;
+import com.shubham.urlshortener.exception.ResourceNotFoundException;
 import com.shubham.urlshortener.repository.UrlRepository;
 import com.shubham.urlshortener.util.ShortCodeGenerator;
 import lombok.RequiredArgsConstructor;
@@ -80,5 +81,22 @@ public class UrlServiceImpl
                 "http://localhost:8080/s/"
                         + savedUrl.getShortCode()
         );
+    }
+    @Override
+    public String getOriginalUrl(
+            String shortCode
+    ) {
+
+        Url url =
+                urlRepository
+                        .findByShortCode(shortCode)
+                        .orElseThrow(
+                                () ->
+                                        new ResourceNotFoundException(
+                                                "Short URL not found"
+                                        )
+                        );
+
+        return url.getOriginalUrl();
     }
 }

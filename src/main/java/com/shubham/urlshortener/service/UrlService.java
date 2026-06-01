@@ -8,4 +8,8 @@ public interface UrlService {
     ShortUrlResponse createShortUrl(
             CreateShortUrlRequest request
     );
+    String getOriginalUrl(
+            String shortCode
+    );
+
 }
