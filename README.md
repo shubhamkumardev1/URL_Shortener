@@ -270,6 +270,7 @@ http://localhost:8080/swagger-ui/index.html
 This project showcases practical backend development skills including API design, data persistence, validation, exception handling, entity relationships, URL redirection, visit tracking, and API documentation using Spring Boot and MySQL.
 
 ---
+<!-- Updated on Jun 2026 --> 
 
 ## Author
 
